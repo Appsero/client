@@ -1,5 +1,5 @@
 # AppSero Client
-### Version 2.0.2
+### Version 2.0.8
 
 - [Installation](#installation)
 - [Insights](#insights)
