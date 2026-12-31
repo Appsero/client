@@ -214,10 +214,12 @@ class Client {
      *
      * @param array  $params
      * @param string $route
+     * @param bool   $blocking
+     * @param int    $timeout  seconds to wait for the response
      *
      * @return array|WP_Error array of results including HTTP headers or WP_Error if the request failed
      */
-    public function send_request( $params, $route, $blocking = false ) {
+    public function send_request( $params, $route, $blocking = false, $timeout = 30 ) {
         $url = $this->endpoint() . $route;
 
         $headers = [
@@ -229,7 +231,7 @@ class Client {
             $url,
             [
                 'method'      => 'POST',
-                'timeout'     => 30,
+                'timeout'     => $timeout,
                 'redirection' => 5,
                 'httpversion' => '1.0',
                 'blocking'    => $blocking,
